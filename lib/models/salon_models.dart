@@ -30,35 +30,6 @@ class Salon {
   }
 }
 
-class Branch {
-  const Branch({
-    required this.id,
-    required this.salonId,
-    required this.name,
-    this.address = '',
-    this.phone = '',
-    this.isActive = true,
-  });
-
-  final String id;
-  final String salonId;
-  final String name;
-  final String address;
-  final String phone;
-  final bool isActive;
-
-  factory Branch.fromJson(Map<String, dynamic> json) {
-    return Branch(
-      id: (json['id'] ?? '').toString(),
-      salonId: (json['salonId'] ?? '').toString(),
-      name: (json['name'] ?? '').toString(),
-      address: (json['address'] ?? '').toString(),
-      phone: (json['phone'] ?? '').toString(),
-      isActive: json['isActive'] != false,
-    );
-  }
-}
-
 class ServiceItem {
   const ServiceItem({
     required this.id,

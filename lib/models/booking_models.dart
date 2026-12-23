@@ -38,7 +38,6 @@ class Appointment {
     required this.status,
     this.customerId = '',
     this.staffName = '',
-    this.branchName = '',
     this.price = 0,
     this.notes = '',
   });
@@ -48,7 +47,6 @@ class Appointment {
   final String customerName;
   final String serviceName;
   final String staffName;
-  final String branchName;
   final String startTime;
   final AppointmentStatus status;
   final double price;
@@ -61,7 +59,6 @@ class Appointment {
       customerName: (json['customerName'] ?? '').toString(),
       serviceName: (json['serviceName'] ?? '').toString(),
       staffName: (json['staffName'] ?? '').toString(),
-      branchName: (json['branchName'] ?? '').toString(),
       startTime: (json['startTime'] ?? json['scheduledAt'] ?? '').toString(),
       status: AppointmentStatus.fromString(json['status']?.toString()),
       price: (json['price'] as num?)?.toDouble() ?? 0,
@@ -72,7 +69,6 @@ class Appointment {
 
 class CreateAppointmentPayload {
   const CreateAppointmentPayload({
-    required this.branchId,
     required this.customerId,
     required this.serviceIds,
     required this.startTime,
@@ -80,7 +76,6 @@ class CreateAppointmentPayload {
     this.notes,
   });
 
-  final String branchId;
   final String customerId;
   final List<String> serviceIds;
   final String startTime;
@@ -88,7 +83,6 @@ class CreateAppointmentPayload {
   final String? notes;
 
   Map<String, dynamic> toJson() => <String, dynamic>{
-        'branchId': branchId,
         'customerId': customerId,
         'serviceIds': serviceIds,
         'startTime': startTime,

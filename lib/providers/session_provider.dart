@@ -5,6 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/auth_models.dart';
+import '../models/salon_models.dart';
 import '../services/api_client.dart';
 import '../services/local_cache.dart';
 import 'core_providers.dart';
@@ -140,4 +141,22 @@ final sessionProvider =
     ref.watch(sharedPreferencesProvider),
     ref.watch(secureStorageProvider),
   );
+});
+
+final activeSalonProvider = FutureProvider<Salon?>((ref) async {
+  final session = ref.watch(sessionProvider);
+  final activeId = session?.activeSalonId;
+  if (session == null || activeId == null || activeId.isEmpty) {
+    return null;
+  }
+  final salons = await ref.watch(apiClientProvider).fetchSalons();
+  for (final salon in salons) {
+    if (salon.id == activeId) return salon;
+  }
+  return salons.isNotEmpty ? salons.first : null;
+});
+
+final activeCurrencyProvider = Provider<String>((ref) {
+  final salon = ref.watch(activeSalonProvider).valueOrNull;
+  return salon?.currency ?? 'NPR';
 });

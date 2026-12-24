@@ -7,6 +7,9 @@ class Salon {
     this.status = 'active',
     this.phone = '',
     this.address = '',
+    this.country = 'Nepal',
+    this.countryCode = '+977',
+    this.currency = 'NPR',
   });
 
   final String id;
@@ -16,6 +19,9 @@ class Salon {
   final String status;
   final String phone;
   final String address;
+  final String country;
+  final String countryCode;
+  final String currency;
 
   factory Salon.fromJson(Map<String, dynamic> json) {
     return Salon(
@@ -24,8 +30,13 @@ class Salon {
       slug: (json['slug'] ?? '').toString(),
       businessType: (json['businessType'] ?? 'salon').toString(),
       status: (json['status'] ?? 'active').toString(),
-      phone: (json['phone'] ?? '').toString(),
+      phone: (json['phone'] ?? json['contactPhone'] ?? '').toString(),
       address: (json['address'] ?? '').toString(),
+      country: (json['country'] ?? 'Nepal').toString(),
+      countryCode: (json['countryCode'] ?? '+977').toString(),
+      currency: (json['currency'] ?? 'NPR').toString().trim().isEmpty
+          ? 'NPR'
+          : (json['currency'] ?? 'NPR').toString().trim().toUpperCase(),
     );
   }
 }

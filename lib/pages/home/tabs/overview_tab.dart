@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../config/extensions.dart';
 import '../../../providers/providers.dart';
 import '../../../router/app_router.dart';
 import '../../../widgets/common/section_list_card.dart';
@@ -12,6 +13,8 @@ class OverviewTab extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(sessionProvider);
+    final activeSalon = ref.watch(activeSalonProvider).valueOrNull;
+    final currency = ref.watch(activeCurrencyProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -31,9 +34,11 @@ class OverviewTab extends HookConsumerWidget {
             title: 'Active Workspace',
             children: <Widget>[
               Text(
-                session?.activeSalonId?.isNotEmpty == true
-                    ? 'Salon ID: ${session!.activeSalonId}'
-                    : 'No salon selected yet',
+                activeSalon != null
+                    ? '${activeSalon.name} (${activeSalon.country}) · Currency: $currency (${currencySymbolFor(currency)})'
+                    : session?.activeSalonId?.isNotEmpty == true
+                        ? 'Business ID: ${session!.activeSalonId} · Currency: $currency (${currencySymbolFor(currency)})'
+                        : 'No business selected yet',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],

@@ -47,7 +47,6 @@ class ServiceItem {
     required this.name,
     required this.price,
     required this.durationMinutes,
-    this.categoryName = '',
     this.isActive = true,
   });
 
@@ -55,7 +54,6 @@ class ServiceItem {
   final String name;
   final double price;
   final int durationMinutes;
-  final String categoryName;
   final bool isActive;
 
   factory ServiceItem.fromJson(Map<String, dynamic> json) {
@@ -64,7 +62,6 @@ class ServiceItem {
       name: (json['name'] ?? '').toString(),
       price: (json['price'] as num?)?.toDouble() ?? 0,
       durationMinutes: (json['durationMinutes'] as num?)?.toInt() ?? 30,
-      categoryName: (json['categoryName'] ?? '').toString(),
       isActive: json['isActive'] != false,
     );
   }

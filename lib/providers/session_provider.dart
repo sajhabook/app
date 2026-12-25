@@ -5,7 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/auth_models.dart';
-import '../models/salon_models.dart';
+import '../models/business_models.dart';
 import '../services/api_client.dart';
 import '../services/local_cache.dart';
 import 'core_providers.dart';

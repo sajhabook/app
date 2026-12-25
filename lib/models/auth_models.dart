@@ -63,7 +63,7 @@ class UserMembership {
       slug: (json['slug'] ?? '').toString(),
       role: SalonRole.fromString(json['role']?.toString()),
       status: (json['status'] ?? 'active').toString(),
-      businessType: (json['businessType'] ?? 'salon').toString(),
+      businessType: (json['businessType'] ?? 'other').toString(),
     );
   }
 

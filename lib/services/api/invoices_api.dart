@@ -3,7 +3,7 @@ part of '../api_client.dart';
 mixin _InvoicesApi on _SajhaBookApiBase {
   Future<List<Invoice>> fetchInvoices(String salonId) async {
     final response = await _dio.get<Map<String, dynamic>>(
-      '/api/salons/$salonId/invoices',
+      '/api/businesses/$salonId/invoices',
       options: _authOptions,
     );
     final raw = response.data?['invoices'];
@@ -23,7 +23,7 @@ mixin _InvoicesApi on _SajhaBookApiBase {
     required String method,
   }) async {
     await _dio.post<void>(
-      '/api/salons/$salonId/invoices/$invoiceId/payments',
+      '/api/businesses/$salonId/invoices/$invoiceId/payments',
       data: <String, dynamic>{
         'amount': amount,
         'method': method,

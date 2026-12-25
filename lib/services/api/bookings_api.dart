@@ -3,7 +3,7 @@ part of '../api_client.dart';
 mixin _BookingsApi on _SajhaBookApiBase {
   Future<List<Appointment>> fetchAppointments(String salonId) async {
     final response = await _dio.get<Map<String, dynamic>>(
-      '/api/salons/$salonId/appointments',
+      '/api/businesses/$salonId/appointments',
       options: _authOptions,
     );
     final raw = response.data?['appointments'];
@@ -21,7 +21,7 @@ mixin _BookingsApi on _SajhaBookApiBase {
     CreateAppointmentPayload payload,
   ) async {
     final response = await _dio.post<Map<String, dynamic>>(
-      '/api/salons/$salonId/appointments',
+      '/api/businesses/$salonId/appointments',
       data: payload.toJson(),
       options: _authOptions,
     );
@@ -38,7 +38,7 @@ mixin _BookingsApi on _SajhaBookApiBase {
     required String status,
   }) async {
     await _dio.patch<void>(
-      '/api/salons/$salonId/appointments/$appointmentId/status',
+      '/api/businesses/$salonId/appointments/$appointmentId/status',
       data: <String, dynamic>{'status': status},
       options: _authOptions,
     );
@@ -46,7 +46,7 @@ mixin _BookingsApi on _SajhaBookApiBase {
 
   Future<List<Customer>> fetchCustomers(String salonId) async {
     final response = await _dio.get<Map<String, dynamic>>(
-      '/api/salons/$salonId/customers',
+      '/api/businesses/$salonId/customers',
       options: _authOptions,
     );
     final raw = response.data?['customers'];

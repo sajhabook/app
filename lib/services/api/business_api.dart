@@ -3,7 +3,7 @@ part of '../api_client.dart';
 mixin _SalonApi on _SajhaBookApiBase {
   Future<List<Salon>> fetchSalons() async {
     final response = await _dio.get<Map<String, dynamic>>(
-      '/api/salons',
+      '/api/businesses',
       options: _authOptions,
     );
     final raw = response.data?['salons'];
@@ -18,7 +18,7 @@ mixin _SalonApi on _SajhaBookApiBase {
 
   Future<Map<String, dynamic>> fetchWorkspace(String salonId) async {
     final response = await _dio.get<Map<String, dynamic>>(
-      '/api/salons/$salonId/workspace',
+      '/api/businesses/$salonId/workspace',
       options: _authOptions,
     );
     return Map<String, dynamic>.from(response.data ?? const <String, dynamic>{});
@@ -26,7 +26,7 @@ mixin _SalonApi on _SajhaBookApiBase {
 
   Future<Map<String, dynamic>> fetchAnalytics(String salonId) async {
     final response = await _dio.get<Map<String, dynamic>>(
-      '/api/salons/$salonId/analytics',
+      '/api/businesses/$salonId/analytics',
       options: _authOptions,
     );
     return Map<String, dynamic>.from(response.data ?? const <String, dynamic>{});

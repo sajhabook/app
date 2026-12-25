@@ -5,7 +5,7 @@ import '../models/models.dart';
 part 'api/auth_api.dart';
 part 'api/bookings_api.dart';
 part 'api/invoices_api.dart';
-part 'api/salon_api.dart';
+part 'api/business_api.dart';
 
 class SajhaBookApi extends _SajhaBookApiBase
     with _AuthApi, _SalonApi, _BookingsApi, _InvoicesApi {

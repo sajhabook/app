@@ -20,8 +20,6 @@ enum SalonRole {
 enum AppointmentStatus {
   pending('pending', 'Pending'),
   confirmed('confirmed', 'Confirmed'),
-  checkedIn('checked_in', 'Checked In'),
-  inProgress('in_progress', 'In Progress'),
   completed('completed', 'Completed'),
   cancelled('cancelled', 'Cancelled'),
   noShow('no_show', 'No Show');
